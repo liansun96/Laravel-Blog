@@ -17,6 +17,10 @@
                         {{ __('Home') }}
                     </x-nav-link>
 
+                    <x-nav-link :href="url('/articles/add')">
+                        + New Article
+                    </x-nav-link>
+
                     <!-- Auth-Only Link -->
                     @auth
                         <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
