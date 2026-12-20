@@ -42,6 +42,8 @@
             <x-primary-button class="ms-3">
                 {{ __('Log in') }}
             </x-primary-button>
+
         </div>
+        <a href="{{ url("/register") }}" class="text-gray-300 underline">Register</a>
     </form>
 </x-guest-layout>

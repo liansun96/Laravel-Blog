@@ -2,19 +2,21 @@
 
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\ProfileController;
+
+use App\Http\Controllers\CommentController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [ArticleController::class, 'index']);
-
 Route::get('/articles', [ArticleController::class, 'index']);
-
-Route::get('/articles/add', [ArticleController::class, 'add']);
-
-Route::post('/articles/create', [ArticleController::class, 'create']);
-
 Route::get('/articles/detail/{id}', [ArticleController::class, 'detail']);
 
-Route::get('/articles/delete/{id}', [ArticleController::class, 'delete']);
+Route::middleware('auth')->group(function () {
+    Route::get('/articles/add', [ArticleController::class, 'add']);
+    Route::post('/articles/create', [ArticleController::class, 'create']);
+    Route::get('/articles/delete/{id}', [ArticleController::class, 'delete']);
+    Route::get('/comments/delete/{id}', [CommentController::class, 'delete']);
+    Route::post('/comments/create', [CommentController::class, 'create']);
+});
 
 Route::get('/dashboard', function () {
     return view('dashboard');

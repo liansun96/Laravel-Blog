@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Article;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class ArticleController extends Controller
 {
@@ -32,6 +33,16 @@ class ArticleController extends Controller
 
     public function create()
     {
+        $validator = validator(request()->all(), [
+            "title" => ["required"],
+            "body" => ["required"],
+            "category_id" => ["required"],
+        ]);
+
+        if($validator->fails()) {
+            return back()->withErrors($validator);
+        }
+
         $article = new Article;
         $article->title = request()->title;
         $article->body = request()->body;
@@ -44,8 +55,12 @@ class ArticleController extends Controller
     public function delete(string $id)
     {
         $article = Article::find($id);
-        $article->delete();
-
-        return redirect("/articles")->with("info", "Article deleted");
+        
+        if(Gate::allows("delete-article", $article)) {
+            $article->delete();
+            return redirect("/articles")->with("info", "Article deleted");
+        } else {
+            return back()->with("info", "Unauthorize to delete article");
+        }
     }
 }
